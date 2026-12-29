@@ -159,6 +159,16 @@ it('Outlook marca un día completo con una hora a las 00:00 y X-MICROSOFT-CDO-AL
     expect($e->start)->toBe('2026-11-05')->and($e->end)->toBe('2026-11-06')->and($e->allDay)->toBeTrue();
 });
 
+it('en una serie de día completo de Outlook, las fechas excluidas y las modificadas son también días', function () {
+    $marca = 'X-MICROSOFT-CDO-ALLDAYEVENT:TRUE';
+    [$serie, $otra] = icalRead(icalDoc(
+        icalEvent('UID:a', 'DTSTART:20261105T000000', 'DTEND:20261106T000000', 'RRULE:FREQ=DAILY;COUNT=4', 'EXDATE:20261106T000000', $marca, 'SUMMARY:A'),
+        icalEvent('UID:a', 'DTSTART:20261110T000000', 'DTEND:20261111T000000', 'RECURRENCE-ID:20261107T000000', $marca, 'SUMMARY:B'),
+    ))[0];
+
+    expect($serie->exdates)->toBe(['2026-11-06'])->and($otra->recurrenceId)->toBe('2026-11-07');
+});
+
 it('X-MICROSOFT-CDO-ALLDAYEVENT:TRUE con una hora que no es medianoche no convierte nada', function () {
     $e = icalOne(icalDoc(icalEvent('UID:a', 'DTSTART:20261105T100000', 'X-MICROSOFT-CDO-ALLDAYEVENT:TRUE', 'SUMMARY:A')));
 

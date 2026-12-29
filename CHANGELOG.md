@@ -12,6 +12,7 @@ y el proyecto usa [Semantic Versioning](https://semver.org/lang/es/).
 ### Fixed
 
 - **`KoreCalendar` abierto en la agenda (`?view=list`) se quedaba sin JavaScript.** El bundle lo pedían la rejilla, el mes, el cronograma y `mobile_view`, pero no la vista de Livewire, que es la que monta la interacción: con la agenda como primera vista la consola daba «KoreCalendarInteraction is not defined» y los atajos y los gestos no funcionaban, tampoco al cambiar luego de vista. Ahora lo pide ella.
+- **iCalendar de Outlook: una serie de día completo seguía enseñando sus fechas excluidas.** Outlook escribe el día completo como una hora a las 00:00 (`X-MICROSOFT-CDO-ALLDAYEVENT`); el inicio se convertía a día y las `EXDATE` y `RECURRENCE-ID` no, así que no coincidían.
 - **Los eventos de la ventana «+N más»** medían 19 px de alto; ahora 24 como poco, y 44 con el dedo, como el resto de lo que se pulsa.
 
 ## [0.3.0] — 2026-11-12

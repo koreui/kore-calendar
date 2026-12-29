@@ -508,7 +508,9 @@ final class ICalReader
                     break 2;
                 }
 
-                $exdates[] = $this->date(new ContentLine('EXDATE', $line->params, trim($piece), $line->line), $tz)->toEventValue();
+                $date = $this->date(new ContentLine('EXDATE', $line->params, trim($piece), $line->line), $tz);
+                // En una serie de día completo, Outlook las escribe también con las 00:00.
+                $exdates[] = ($start->kind === DateValue::DATE ? $date->toDate() : $date)->toEventValue();
             }
         }
 
@@ -516,6 +518,10 @@ final class ICalReader
 
         if (($line = $v->first('RECURRENCE-ID')) !== null) {
             $recurrence = $this->date($line, $tz);
+
+            if ($start->kind === DateValue::DATE) {
+                $recurrence = $recurrence->toDate();
+            }
 
             if (($range = $line->param('RANGE')) !== null) {
                 $this->warn(ICalText::of('range_obsolete', ['line' => $line->line, 'range' => $range]));
