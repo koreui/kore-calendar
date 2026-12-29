@@ -331,6 +331,17 @@ it('en la agenda, que no declara el bundle, mobile_view lo carga él: el x-data 
         ->and($sin)->not->toContain('kore-calendar.js');
 });
 
+it('KoreCalendar abierto en la agenda carga el bundle: su interacción vive en la vista de Livewire', function () {
+    Route::get('/_agenda', fn () => Blade::render('<html><head></head><body>@livewire($clase)</body></html>', ['clase' => TeamCalendar::class]));
+
+    Livewire::flushState();
+
+    expect($this->get('/_agenda?view=list')->getContent())
+        ->toContain('KoreCalendarInteraction(')
+        ->not->toContain('kore-calendar-time-grid')
+        ->toContain('<script src="'.KoreCalendarServiceProvider::scriptUrl().'" defer></script>');
+});
+
 it('sin mobile_view no se monta nada', function () {
     expect(mobileViewConfig((string) $this->blade('<x-kore::calendar timezone="UTC" />')))->toBeNull()
         ->and(config('kore-calendar.mobile_view'))->toBeNull();

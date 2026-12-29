@@ -57,7 +57,7 @@
         </div>
         <ul class="space-y-1">
             @foreach ($instances as $instance)
-                <li>
+                <li class="[&>*]:min-h-(--kore-calendar-target-min) [&>*]:content-center pointer-coarse:[&>*]:min-h-(--kore-calendar-target-coarse)">
                     <x-kore::calendar.event :calendar="$calendar" :instance="$instance" :display="$instance->allDay ? 'block' : 'list-item'" />
                 </li>
             @endforeach

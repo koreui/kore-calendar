@@ -15,6 +15,11 @@
     $settings = $koreCalendar->settings;
 @endphp
 
+{{-- La interacción es de esta vista: la agenda no declara el bundle, y abierta con ella el x-data no existiría. --}}
+@assets
+    <script src="{{ \KoreUi\Calendar\KoreCalendarServiceProvider::scriptUrl() }}" defer></script>
+@endassets
+
 <div
     x-data="KoreCalendarInteraction({{ Js::from([
         'snap' => $settings->snapSeconds,
